@@ -1,0 +1,6 @@
+{
+  "name": "Ashfall Vigil",
+  "description": "An all-ASCII CRT gothic survival roguelite inspired by 20 Minutes Till Dawn. Survive ten minutes in a cursed necropolis with manual aim, branching elemental and summon builds, and a custom WebGL2 ASCII CRT shader.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

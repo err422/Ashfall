@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #07070a;
+  --surface-crypt: #101118;
+  --surface-crypt-hi: #181a24;
+  --border-stone: #383e54;
+  --border-bright: #667091;
+  --ink-bone: #e6e2d6;
+  --ink-muted: #8c92a4;
+  --ink-dim: #555b70;
+  --accent-crimson: #e5394f;
+  --accent-crimson-hi: #ff5c72;
+  --accent-cyan: #38d9e8;
+  --accent-amber: #f5a623;
+  --accent-violet: #a778ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--ink-bone);
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Crisp phosphor glow utilities (subtle, never muddy) */
+.phosphor-bone {
+  text-shadow: 0 0 8px rgba(230, 226, 214, 0.28);
+}
+
+.phosphor-crimson {
+  text-shadow: 0 0 10px rgba(229, 57, 79, 0.55);
+}
+
+.phosphor-cyan {
+  text-shadow: 0 0 10px rgba(56, 217, 232, 0.5);
+}
+
+.phosphor-amber {
+  text-shadow: 0 0 10px rgba(245, 166, 35, 0.5);
+}
+
+/* Subtle CRT scanline sheen on sharp ASCII menus (no backdrop-filter) */
+.ascii-crt-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 2px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  pointer-events: none;
+}
+
+/* Accessible phosphor focus outline */
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Custom minimal ASCII scrollbar for Bestiary / Build Tree panels */
+.ascii-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #383e54 #0a0b10;
+}
+
+.ascii-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ascii-scroll::-webkit-scrollbar-track {
+  background: #0a0b10;
+}
+
+.ascii-scroll::-webkit-scrollbar-thumb {
+  background: #383e54;
+}
+
+.ascii-scroll::-webkit-scrollbar-thumb:hover {
+  background: #667091;
+}
+
+/* Crisp ASCII pre formatting */
+.ascii-art {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  line-height: 1.08;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
